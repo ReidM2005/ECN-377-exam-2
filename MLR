@@ -1,0 +1,39 @@
+An MLR model expands simple linear regression from one predictor to k predictors:
+\(Y=\beta _{0}+\beta _{1}X_{1}+\beta _{2}X_{2}+\dots +\beta _{k}X_{k}+u\)
+• Y (Dependent Variable): The outcome you want to explain or predict (e.g., hourly wage).
+• \(X_1, X_2, \dots, X_k\) (Independent Variables): The explanatory factors (e.g., years of education, work experience, age).
+• β₀ (Intercept): The expected value of Y when all X variables equal zero.
+• \(\beta_1, \dots, \beta_k\) (Slope Coefficients): The change in Y for a one-unit increase in that specific X, holding all other variables fixed (ceteris paribus).
+• u (Error Term): All unobserved factors affecting Y that are not included in the model.
+
+2. How It Works: Ordinary Least Squares (OLS)
+
+To find the exact numbers for the β coefficients, econometrics primarily uses Ordinary Least Squares (OLS).
+1. Predicts Outcomes: For any given set of β estimates, the model calculates a predicted value (Ŷ) for every observation in your dataset.
+2. Measures Errors: It finds the difference between the actual value (Y) and the predicted value (Ŷ). This gap is called the residual (û = Y - Ŷ).
+3. Minimizes Squared Errors: OLS uses calculus to choose the β values that minimize the Sum of Squared Residuals (SSR): \(\sum (Y_i - \hat{Y}_i)^2\). Squaring the residuals prevents positive and negative errors from canceling each other out and penalizes large misses.
+
+3. Why Econometrics Uses MLR (The Ceteris Paribus Advantage)
+
+If you only compare education to wages in a simple regression, your results will likely suffer from omitted variable bias—for example, older workers tend to have both more experience and higher wages.
+By adding experience (X₂) into an MLR model alongside education (X₁), the math "partials out" the effect of experience. The coefficient β₁ then tells you the pure return to an extra year of education for two people with the exact same experience.
+
+4. Assumptions
+
+MLR.1 Linearity in parameters – the model is linear in the betas.
+
+MLR.2 Random sampling – observations are i.i.d.
+
+MLR.3 No perfect collinearity – no exact linear relationship among regressors.
+
+MLR.4 Zero conditional mean – E[ui|x1i,…,xki]=0.
+
+MLR.5 Homoskedasticity – Var(ui|x)=σ2 constant.
+
+
+5. Evaluating the Model
+
+Once the regression runs, econometricians check three main metrics:
+• t-statistics / p-values: Tell you if an individual variable's effect is statistically distinguishable from zero.
+• R-squared (R²) & Adjusted R²: Measure the percentage of variation in Y explained by your X variables. Adjusted R² penalizes you for adding useless variables.
+• F-statistic: Tests whether all your independent variables jointly have a statistically significant effect on Y.
